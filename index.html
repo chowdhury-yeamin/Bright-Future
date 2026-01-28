@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bright Future Coaching Center - ব্রাইট ফিউচার কোচিং সেন্টার</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            /* Blue Theme Colors */
+            --primary-blue: #2563eb;
+            --primary-blue-dark: #1e40af;
+            --primary-blue-light: #3b82f6;
+            --accent-blue: #60a5fa;
+            --bg-white: #ffffff;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-gray: #475569;
+            --text-light: #64748b;
+            --border-color: #e2e8f0;
+            --success-green: #10b981;
+        }
+        
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-white);
+            overflow-x: hidden;
+        }
+        
+        /* Header/Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        /* Hero Section - Clean & Minimal */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            padding: 8rem 1.5rem 5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-tagline {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            font-weight: 400;
+            line-height: 1.6;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--primary-blue);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+            background: var(--primary-blue-dark);
+        }
+        
+        /* Section Styles */
+        section {
+            padding: 5rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        section:nth-child(even) {
+            background: var(--bg-light);
+        }
+        
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary-blue);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+        
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+        
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .course-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+        
+        .course-card h3 {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .course-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        
+        /* Teachers Section */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .teacher-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+        
+        .teacher-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+        }
+        
+        .teacher-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-blue));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: white;
+            font-weight: 700;
+        }
+        
+        .teacher-card h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .teacher-subject {
+            color: var(--primary-blue);
+            font-weight: 500;
+            margin-bottom: 0.8rem;
+            font-size: 1.05rem;
+        }
+        
+        .teacher-qualification {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        /* Why Choose Us Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid var(--border-color);
+        }
+        
+        .feature-card:hover {
+            border-color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-blue));
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .contact-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .contact-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            font-size: 1rem;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+        
+        .contact-details p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+        
+        .contact-details a {
+            color: var(--primary-blue);
+            text-decoration: none;
+        }
+        
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .submit-button {
+            background: linear-gradient(135deg, var(--primary-blue-light), var(--primary-blue));
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 1.5rem 1.5rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-text {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+        
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Scroll Animation */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        
+        .scroll-animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                transition: left 0.3s ease;
+                gap: 1rem;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                min-height: 90vh;
+                padding: 6rem 1.5rem 3rem;
+            }
+            
+            section {
+                padding: 3rem 1.5rem;
+            }
+            
+            .courses-grid,
+            .teachers-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+        
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navigation -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">Bright Future</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#courses">কোর্স</a></li>
+                <li><a href="#teachers">শিক্ষকমণ্ডলী</a></li>
+                <li><a href="#why-choose">কেন আমরা</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Bright Future Coaching Center</h1>
+            <p class="hero-tagline">শিক্ষার আলোয় গড়ব আগামীর ভবিষ্যৎ</p>
+            <a href="#contact" class="cta-button">এখনই ভর্তি হন</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">আমাদের সম্পর্কে</h2>
+        <p class="section-subtitle">মানসম্মত শিক্ষায় আমাদের প্রতিশ্রুতি</p>
+        <div class="about-content">
+            <p>
+                ব্রাইট ফিউচার কোচিং সেন্টার বাংলাদেশের একটি অগ্রণী শিক্ষা প্রতিষ্ঠান। আমরা বিগত ১০ বছর ধরে মানসম্মত শিক্ষা প্রদানের মাধ্যমে হাজারো শিক্ষার্থীর জীবনে সফলতার আলো জ্বালিয়েছি। আমাদের অভিজ্ঞ শিক্ষকমণ্ডলী এবং আধুনিক শিক্ষা পদ্ধতির মাধ্যমে আমরা প্রতিটি শিক্ষার্থীকে তার লক্ষ্য অর্জনে সহায়তা করি। এসএসসি এবং এইচএসসি পরীক্ষায় আমাদের শিক্ষার্থীদের অসাধারণ ফলাফল আমাদের শিক্ষার মান এবং শিক্ষার্থীদের প্রতি নিবেদনের প্রমাণ।
+            </p>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses">
+        <h2 class="section-title">আমাদের কোর্সসমূহ</h2>
+        <p class="section-subtitle">প্রতিটি শ্রেণীর জন্য বিশেষভাবে ডিজাইন করা কোর্স</p>
+        <div class="courses-grid scroll-animate">
+            <div class="course-card">
+                <h3>ক্লাস ৬ - ৮</h3>
+                <p>মাধ্যমিক শিক্ষার মূল ভিত্তি তৈরিতে সহায়তা। সকল বিষয়ে বিস্তারিত ক্লাস এবং নিয়মিত পরীক্ষার ব্যবস্থা। শিক্ষার্থীদের মেধা বিকাশে বিশেষ যত্ন।</p>
+            </div>
+            <div class="course-card">
+                <h3>ক্লাস ৯ - ১০ (এসএসসি)</h3>
+                <p>এসএসসি পরীক্ষার বিশেষ প্রস্তুতি। সৃজনশীল প্রশ্নের সমাধান, মডেল টেস্ট এবং বোর্ড প্যাটার্ন অনুসরণ। অভিজ্ঞ শিক্ষকদের সরাসরি তত্ত্বাবধান।</p>
+            </div>
+            <div class="course-card">
+                <h3>ক্লাস ১১ - ১২ (এইচএসসি)</h3>
+                <p>এইচএসসি পরীক্ষায় সর্বোচ্চ ফলাফল অর্জনের জন্য সম্পূর্ণ প্রস্তুতি। বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিশেষ কোচিং সুবিধা।</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Section -->
+    <section id="teachers">
+        <h2 class="section-title">আমাদের শিক্ষকমণ্ডলী</h2>
+        <p class="section-subtitle">অভিজ্ঞ ও দক্ষ শিক্ষকদের তত্ত্বাবধানে শিক্ষালাভ</p>
+        <div class="teachers-grid scroll-animate">
+            <div class="teacher-card">
+                <div class="teacher-avatar">ম</div>
+                <h3>মোহাম্মদ রহিম স্যার</h3>
+                <p class="teacher-subject">গণিত</p>
+                <p class="teacher-qualification">এম.এসসি (গণিত), ঢাকা বিশ্ববিদ্যালয়<br>১৫+ বছরের শিক্ষকতার অভিজ্ঞতা</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">ফ</div>
+                <h3>ফাতেমা আক্তার ম্যাম</h3>
+                <p class="teacher-subject">ইংরেজি</p>
+                <p class="teacher-qualification">এম.এ (ইংরেজি), জাহাঙ্গীরনগর বিশ্ববিদ্যালয়<br>১২+ বছরের শিক্ষকতার অভিজ্ঞতা</p>
+            </div>
+            <div class="teacher-card">
+                <div class="teacher-avatar">ক</div>
+                <h3>কামরুল হাসান স্যার</h3>
+                <p class="teacher-subject">পদার্থবিজ্ঞান</p>
+                <p class="teacher-qualification">এম.এসসি (পদার্থবিজ্ঞান), রাজশাহী বিশ্ববিদ্যালয়<br>১০+ বছরের শিক্ষকতার অভিজ্ঞতা</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose">
+        <h2 class="section-title">কেন আমাদের বেছে নেবেন</h2>
+        <p class="section-subtitle">আমরা যা প্রদান করি</p>
+        <div class="features-grid scroll-animate">
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🏫</div>
+                <h3>অভিজ্ঞ শিক্ষকমণ্ডলী</h3>
+                <p>বিশ্ববিদ্যালয় থেকে উচ্চশিক্ষিত এবং দীর্ঘ অভিজ্ঞতাসম্পন্ন শিক্ষকদের তত্ত্বাবধানে পড়াশোনা</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>ছোট ব্যাচ সাইজ</h3>
+                <p>প্রতিটি ব্যাচে সীমিত সংখ্যক শিক্ষার্থী নিয়ে ক্লাস। প্রতিটি শিক্ষার্থীর প্রতি বিশেষ মনোযোগ</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📝</div>
+                <h3>নিয়মিত পরীক্ষা</h3>
+                <p>সাপ্তাহিক ক্লাস টেস্ট ও মাসিক মডেল টেস্টের মাধ্যমে শিক্ষার্থীদের মূল্যায়ন ও উন্নতি পর্যবেক্ষণ</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💙</div>
+                <h3>ব্যক্তিগত যত্ন</h3>
+                <p>প্রতিটি শিক্ষার্থীর দুর্বলতা চিহ্নিত করে বিশেষ যত্ন নেওয়া এবং অভিভাবকদের সাথে নিয়মিত যোগাযোগ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">যোগাযোগ করুন</h2>
+        <p class="section-subtitle">আমরা সবসময় আপনার সেবায় প্রস্তুত</p>
+        <div class="contact-container">
+            <div class="contact-info scroll-animate">
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-details">
+                        <h4>ফোন</h4>
+                        <p><a href="tel:+8801701101422">+880 1701-101422</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-details">
+                        <h4>WhatsApp</h4>
+                        <p><a href="https://wa.me/8801701101422" target="_blank">+880 1701-101422</a></p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div class="contact-details">
+                        <h4>ঠিকানা</h4>
+                        <p>বাড়ি নং ১২৩, রোড নং ৫<br>ধানমন্ডি, ঢাকা - ১২০৯<br>বাংলাদেশ</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div class="contact-details">
+                        <h4>সময়সূচী</h4>
+                        <p>সকাল ৮:০০ - রাত ৮:০০<br>শনিবার - বৃহস্পতিবার</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form scroll-animate">
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="name">নাম *</label>
+                        <input type="text" id="name" name="name" required placeholder="আপনার নাম লিখুন">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">ফোন নম্বর *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="আপনার ফোন নম্বর লিখুন">
+                    </div>
+                    <div class="form-group">
+                        <label for="class">ক্লাস</label>
+                        <input type="text" id="class" name="class" placeholder="যেমন: ক্লাস ৯">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">বার্তা</label>
+                        <textarea id="message" name="message" placeholder="আপনার বার্তা লিখুন..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">বার্তা পাঠান</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">Bright Future Coaching Center</div>
+            <p class="footer-text">শিক্ষার আলোয় গড়ব আগামীর ভবিষ্যৎ</p>
+            <div class="footer-bottom">
+                <p>&copy; ২০২৫ Bright Future Coaching Center. সর্বস্বত্ব সংরক্ষিত।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+        
+        // Scroll Animation
+        const scrollElements = document.querySelectorAll('.scroll-animate');
+        
+        const elementInView = (el, offset = 100) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return (
+                elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset
+            );
+        };
+        
+        const displayScrollElement = (element) => {
+            element.classList.add('active');
+        };
+        
+        const handleScrollAnimation = () => {
+            scrollElements.forEach((el) => {
+                if (elementInView(el)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', () => {
+            handleScrollAnimation();
+        });
+        
+        // Initial check for elements in view
+        handleScrollAnimation();
+        
+        // Contact Form Submission - Send to WhatsApp
+        const contactForm = document.getElementById('contactForm');
+        
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const classInfo = document.getElementById('class').value;
+            const message = document.getElementById('message').value;
+            
+            // Format message for WhatsApp
+            let whatsappMessage = `নাম: ${name}%0aফোন: ${phone}`;
+            
+            if (classInfo) {
+                whatsappMessage += `%0aক্লাস: ${classInfo}`;
+            }
+            
+            if (message) {
+                whatsappMessage += `%0aবার্তা: ${message}`;
+            }
+            
+            // WhatsApp URL with message
+            const whatsappURL = `https://wa.me/8801701101422?text=${whatsappMessage}`;
+            
+            // Open WhatsApp in new tab
+            window.open(whatsappURL, '_blank');
+            
+            // Reset form
+            contactForm.reset();
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
