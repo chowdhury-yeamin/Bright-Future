@@ -12,7 +12,7 @@ This project is suitable for:
 ---
 
 ## 🌐 Live Preview
-Open `index.html` in any modern web browser.
+[Open `index.html` in any modern web browser.](https://chowdhury-yeamin.github.io/Bright-Future/)
 
 ---
 
